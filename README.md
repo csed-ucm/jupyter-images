@@ -1,30 +1,27 @@
-# CSED Jupyter Images
+# CSED Jupyter Images (jupyter-images)
 
-Public Docker images providing pre-configured Jupyter environments for Computer Science and Engineering coursework and research. These images are specifically optimized for deployment on Kubernetes-based JupyterHub clusters, standardizing the default user environment to ensure seamless integration.
+Public **Jupyter environments** for CSED courses/research, built for Kubernetes JupyterHub clusters. Built/published to GHCR by CI; each subdirectory is one image tagged by directory name.
 
-## Available Environments
+## Status
 
-We maintain a matrix of Jupyter environments to support various computational needs, from lightweight scripting to GPU-accelerated deep learning:
+- Active: ~20 commits (2026-03); MIT.
+- **Advertised vs shipped:** `manim/`, `tinygrad/`, `test-forge/` exist as Dockerfiles; **`minimal/`, `datascience/`, `pytorch/`, `tensorflow/` are advertised in the matrix but not yet shipped.**
+- Wiki: enabled, empty (not maintained).
 
-* **Minimal environment**: Only Python, no additional packages.
-* **Datascience environment**: Python, R, and Julia with additional packages.
-* **Pytorch environment**: The PyTorch Stacks with CUDA support.
-* **Tensorflow environment**: The TensorFlow Stacks with CUDA support.
-* **Test Forge**: Built on the standard Jupyter Datascience notebook, this image includes Qdrant, Langchain, and Ollama for LLM and vector database experimentation.
-* **Tinygrad**: A CUDA 13.0.2 based environment equipped with the Tinygrad framework and PyTorch.
-* **Manim**: Built on the Manim Community base image, providing a Python library for creating mathematical animations.
+## Images (shipped)
 
-## JupyterHub Compatibility
+| Image | Base | Purpose |
+|---|---|---|
+| `manim` | manimcommunity/manim | Math animations (Manim Community), JupyterLab/Hub added |
+| `tinygrad` | nvidia/cuda:13.0.2-devel-ubuntu24.04 | Tinygrad + PyTorch (CUDA) |
+| `test-forge` | quay.io/jupyter/datascience-notebook | Qdrant + LangChain + Ollama / LLM-vector experimentation |
 
-To ensure out-of-the-box compatibility with standard JupyterHub deployments, our custom Dockerfiles (such as Manim and Tinygrad) are engineered to remap their default users. The images systematically rename the base users to a standard `jovyan` profile with UID/GID 1000 and migrate the home directories accordingly. 
+All images: user remapped to **`jovyan` UID/GID 1000**, home migrated, default CMD **`jupyterhub-singleuser`**.
 
-This standardization guarantees correct permissions when mounting persistent user volumes in a cluster environment. Additionally, these environments are explicitly configured to launch the `jupyterhub-singleuser` server by default.
-
-## Usage & CI/CD
-
-Images are automatically built and published to the GitHub Container Registry (GHCR) upon updates to the `main` branch. 
-
-You can pull a specific environment using the directory name as the tag:
+## Usage
 
 ```bash
 docker pull ghcr.io/csed-ucm/jupyter-images:<environment-name>
+```
+
+See [`docs/index.md`](docs/index.md) for full details, and [docs site](https://csed-ucm.github.io/jupyter-images/).
